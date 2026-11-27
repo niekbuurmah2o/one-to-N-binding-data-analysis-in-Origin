@@ -1,0 +1,104 @@
+
+
+[General Information]
+Function Name = njb_one_to_N_ext
+Brief Description = Binding data analysis
+Function Source = N/A
+Function Type = User-Defined
+Function Form = Equations
+Number Of Parameters = 5
+Number Of Independent Variables = 2
+Number Of Dependent Variables = 1
+Analytical Derivatives for User-Defined = 0
+FunctionPrev = njb_one_to_N_ext
+Function Model = Explicit
+
+
+[Fitting Parameters]
+Naming Method = User-Defined
+Names = K,delta_sig,sig_free,stoichiometry,background
+Meanings = equilibrium constant,change in extinction coefficient,extinction coefficient of free ligand,stoichiometry,absorbance of buffer
+Initial Values = --(V),--(V),--(V),--(V),--(F)
+Lower Bounds = 0(I, On),--(I, Off),--(I, Off),0(I, On),0(I, On)
+Upper Bounds = --(I, Off),--(I, Off),--(I, Off),--(I, Off),--(I, Off)
+Number Of Significant Digits = 4,4,4,4,4
+Format = --,--,--,--,--
+CustomDisplay = --,--,--,--,--
+Unit = ,,,,
+
+
+[Formula]
+z=background+sig_free*y + (delta_sig)*((1+K*(x/stoichiometry)+K*y - sqrt((1+K*(x/stoichiometry)+K*y)^2 - 4*(K)^2*(x/stoichiometry)*y) ) / (2*K));
+
+
+[Constraints]
+/*Enter general linear constraints here*/
+
+
+[Constants]
+
+
+[Parameters Initialization]
+/*Code to be executed to initialize parameters.*/
+sig_free = yatxmin(x_y_curve);
+delta_sig = yatxmax(x_y_curve) - yatxmin(x_y_curve);
+stoichiometry=1;
+K=2/(max(x_data)-min(x_data));
+
+
+[Initializations]
+/*Code to be executed before fitting, a good place for complicated initialization.*/
+
+
+[After Fitting]
+/*Code to be executed after fitting, a good place for generating results.*/
+
+
+[Independent Variables]
+x = 
+y = 
+
+
+[Dependent Variables]
+z = 
+
+
+[Controls]
+General Linear Constraints = 0
+Initialization Scripts = 0
+Scripts After Fitting = 0
+Number Of Duplicates = N/A
+Duplicate Offset = N/A
+Duplicate Unit = N/A
+Generate Curves After Fitting = 1
+Curve Point Spacing = Same X as Fitting Data
+Generate Peaks After Fitting = 1
+Generate Peaks During Fitting = 1
+Generate Peaks with Baseline = 1
+Paste Parameters to Plot After Fitting = 1
+Paste Parameters to Notes Window After Fitting = 1
+Generate Residuals After Fitting = 0
+Keep Parameters = 0
+Enable Parameters Initialization = 0
+Compile On Param Change Script = 0
+Treat All Numbers As Double = 1
+
+
+[Compile Function]
+Compile = 0
+Compile Parameters Initialization = 1
+OnParamChangeScriptsEnabled = 0
+
+
+[Origin C Function Header]
+
+
+[Origin C Parameter Initialization Header]
+
+
+[References]
+
+
+[LabTalk Functions Definition and Initializations]
+
+
